@@ -358,7 +358,14 @@ export const works = [
 
 // Add certificates here and the section appears on its own.
 // { title, issuer, date: 'Nov 2026', image: 'circo.webp' (in src/assets/certificates), url? }
-export const certificates = [];
+export const certificates = [
+  {
+    title: 'Orange Internship Programme',
+    issuer: 'Circo Digital Academy',
+    date: 'Sep 2026',
+    image: 'circo.webp',
+  },
+];
 
 // Oldest last. Rendered as a timeline.
 export const education = [
@@ -373,8 +380,8 @@ export const education = [
   {
     school: 'Circo Digital Academy',
     short: 'CD',
-    award: 'Orange Internship Programme, backend track',
-    when: '2026',
+    award: 'Orange Internship Programme, July 2026 cohort',
+    when: 'Jul – Sep 2026',
     status: 'Completed',
     note: 'Built and shipped the StudyCircle backend with team Vanguard-circle, working to weekly mentor reviews.',
   },

@@ -137,3 +137,28 @@
     padding: 2rem 0 30vh;
   }
 }
+
+/* With only a few certificates there's nothing to scroll through, so the
+   list sits beside the preview instead of padding out the page. */
+.is-few {
+  align-items: center;
+}
+.is-few .certs-list {
+  padding: 0;
+}
+.is-few .certs-stage {
+  position: static;
+}
+.is-few .cert-name {
+  opacity: 1;
+}
+@media (max-width: 860px) {
+  .is-few .certs-stage {
+    position: static;
+    order: 0;
+    height: 240px;
+  }
+  .is-few .certs-list {
+    padding: 0;
+  }
+}

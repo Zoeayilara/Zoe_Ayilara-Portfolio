@@ -47,9 +47,9 @@ export default function Certificates() {
       <div className="wrap">
         <Reveal className="section-head">
           <h2 id="certs-title">Certificates</h2>
-          <p>Hover or scroll to preview. Click one to see it full size.</p>
+          <p>{certificates.length > 1 ? 'Hover or scroll to preview. ' : ''}Click to see it full size.</p>
         </Reveal>
-        <div className="certs-grid">
+        <div className={`certs-grid ${certificates.length < 3 ? "is-few" : ""}`}>
           <ol className="certs-list" ref={listRef}>
             {certificates.map((x, i) => (
               <li key={x.title} data-i={i}>
