@@ -10,7 +10,7 @@ const routes = [
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-export default function ApiConsole() {
+export default function ApiConsole({ ready = true }) {
   const reduced = useReducedMotion();
   const [route, setRoute] = useState(routes[0]);
   const [state, setState] = useState({ phase: 'idle' });
@@ -61,9 +61,10 @@ export default function ApiConsole() {
   }, [state, reduced]);
 
   useEffect(() => {
+    if (!ready) return undefined;
     const t = setTimeout(() => send(routes[0]), reduced ? 0 : 900);
     return () => clearTimeout(t);
-  }, [send, reduced]);
+  }, [send, reduced, ready]);
 
   const pick = (r) => {
     setRoute(r);

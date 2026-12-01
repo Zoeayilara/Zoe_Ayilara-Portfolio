@@ -8,6 +8,9 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Terminal from './components/Terminal';
+import Boot, { shouldBoot } from './components/Boot';
+import Certificates from './components/Certificates';
+import Education from './components/Education';
 import { initScroll, scrollToId } from './motion/scroll';
 import { initSpotlight, initMagnetic } from './motion/pointer';
 
@@ -17,6 +20,8 @@ const isTyping = (el) =>
 export default function App() {
   const [termOpen, setTermOpen] = useState(false);
   const [prefill, setPrefill] = useState(null);
+  const [booting, setBooting] = useState(shouldBoot);
+  const [ready, setReady] = useState(() => !shouldBoot());
 
   const openTerminal = useCallback(() => setTermOpen(true), []);
   const closeTerminal = useCallback(() => setTermOpen(false), []);
@@ -51,13 +56,21 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      {booting && (
+        <Boot
+          onLeave={() => setReady(true)}
+          onDone={() => setBooting(false)}
+        />
+      )}
       <Nav onTerminal={openTerminal} />
-      <main id="main">
-        <Hero />
+      <main id="main" aria-busy={!ready}>
+        <Hero ready={ready} />
+        <About />
+        <Stack />
         <Work />
         <Experience />
-        <Stack />
-        <About />
+        <Certificates />
+        <Education />
         <Contact prefill={prefill} />
       </main>
       <Footer onTerminal={openTerminal} />

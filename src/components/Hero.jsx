@@ -6,7 +6,7 @@ import { profile } from '../data/profile';
 import { onScroll, clamp } from '../motion/scroll';
 import './hero.css';
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const copyRef = useRef(null);
   const consoleRef = useRef(null);
 
@@ -30,7 +30,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-name">
+    <section className={`hero ${ready ? '' : 'is-waiting'}`} id="top" aria-labelledby="hero-name">
       <HeroField />
       <div className="wrap hero-grid">
         <div className="hero-copy" ref={copyRef}>
@@ -40,10 +40,10 @@ export default function Hero() {
           </p>
           <h1 id="hero-name" className="hero-name">
             <span className="line">
-              <Decode text="Zoe" delay={150} />
+              <Decode text="Zoe" delay={150} start={ready} />
             </span>
             <span className="line">
-              <Decode text="Ayilara" delay={260} />
+              <Decode text="Ayilara" delay={260} start={ready} />
               <span className="name-caret" aria-hidden="true" />
             </span>
           </h1>
@@ -54,13 +54,16 @@ export default function Hero() {
               See my work
             </a>
             <a className="btn btn-ghost magnetic" href="#contact">
-              Get in touch
+              Hire me
+            </a>
+            <a className="btn btn-text" href={profile.resume} target="_blank" rel="noopener noreferrer">
+              Download CV
             </a>
           </div>
           <p className="hero-hint">Move your cursor over the grid. Click it, too.</p>
         </div>
         <div className="hero-console" ref={consoleRef}>
-          <ApiConsole />
+          <ApiConsole ready={ready} />
         </div>
       </div>
     </section>

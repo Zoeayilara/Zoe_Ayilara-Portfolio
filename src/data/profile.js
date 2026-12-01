@@ -258,3 +258,124 @@ export const experience = [
 export const allTechLabels = Object.fromEntries(
   stack.flatMap((g) => g.items.map((i) => [i.id, i.label])),
 );
+
+// Capability cards. Each one is addressed like an endpoint, and its depth
+// meter is the number of projects on this page that actually used it.
+export const capabilities = [
+  {
+    path: '/backend',
+    title: 'Backend & APIs',
+    blurb: 'REST APIs with validation, auth middleware, background jobs and clear contracts.',
+    tech: ['node', 'express', 'django', 'fastapi', 'flask', 'rest'],
+  },
+  {
+    path: '/data',
+    title: 'Databases',
+    blurb: 'Schemas designed before screens, migrations that don’t hurt, queries that stay fast.',
+    tech: ['postgres', 'mysql', 'sqlite', 'prisma', 'sql'],
+  },
+  {
+    path: '/auth',
+    title: 'Auth & integrations',
+    blurb: 'Login, roles, OAuth flows, email delivery and third-party APIs, wired in safely.',
+    tech: ['firebase', 'oauth', 'mixpanel'],
+  },
+  {
+    path: '/ml',
+    title: 'Machine learning',
+    blurb: 'Models that ship inside real apps, measured against baselines, not just notebooks.',
+    tech: ['python', 'distilbert', 'xgboost', 'mlp'],
+  },
+  {
+    path: '/frontend',
+    title: 'Frontend',
+    blurb: 'React interfaces that talk to the API cleanly and stay usable on a phone.',
+    tech: ['react', 'javascript', 'typescript', 'html', 'tailwind'],
+  },
+  {
+    path: '/ship',
+    title: 'Shipping',
+    blurb: 'Deployments, environment config, API testing and version control from day one.',
+    tech: ['docker', 'git', 'render', 'postman', 'java'],
+  },
+];
+
+// Shown as a numbered index under the featured project.
+export const works = [
+  {
+    id: 'infera',
+    name: 'Infera',
+    kind: 'Machine learning',
+    year: '2026',
+    summary: 'Phishing detection in Django: DistilBERT, XGBoost and a small neural net. 90.9% accuracy, weighted F1 of 0.93.',
+    tech: ['django', 'python', 'distilbert', 'xgboost'],
+    cover: 'infera',
+  },
+  {
+    id: 'author',
+    name: 'Author website',
+    kind: 'Client project',
+    year: '2025',
+    summary: 'A site for an author to present their books and writing to readers, live on their own domain.',
+    live: 'https://fegbogun.com/',
+    tech: [],
+    cover: 'author',
+  },
+  {
+    id: 'leaderboard',
+    name: 'Leaderboard',
+    kind: 'Earlier build',
+    year: '2023',
+    summary: 'Scores pulled from and posted to a REST API.',
+    live: 'https://zoeayilara.github.io/Leaderboard/',
+    repo: 'https://github.com/Zoeayilara/Leaderboard',
+    tech: ['javascript', 'rest'],
+    cover: 'leaderboard',
+  },
+  {
+    id: 'movico',
+    name: 'Movico',
+    kind: 'Earlier build',
+    year: '2023',
+    summary: 'Search a movie or show and see its ratings and details.',
+    live: 'https://movie-metro.netlify.app/',
+    repo: 'https://github.com/Zoeayilara/Movico',
+    tech: ['react', 'rest'],
+    cover: 'movico',
+  },
+  {
+    id: 'comicverse',
+    name: 'ComicVerse',
+    kind: 'Earlier build',
+    year: '2023',
+    summary: 'A browsable index of Marvel characters.',
+    live: 'https://zoeayilara.github.io/ComicVerse/',
+    repo: 'https://github.com/Zoeayilara/ComicVerse',
+    tech: ['react', 'tailwind'],
+    cover: 'comicverse',
+  },
+];
+
+// Add certificates here and the section appears on its own.
+// { title, issuer, date: 'Nov 2026', image: 'circo.webp' (in src/assets/certificates), url? }
+export const certificates = [];
+
+// Oldest last. Rendered as a timeline.
+export const education = [
+  {
+    school: 'Bowen University, Iwo',
+    short: 'BU',
+    award: 'B.Sc. Computer Science',
+    when: '2023 – 2027',
+    status: 'Final year',
+    note: 'Coursework across algorithms, databases, programming languages and software engineering. Final-year project on deep learning for document forgery detection.',
+  },
+  {
+    school: 'Circo Digital Academy',
+    short: 'CD',
+    award: 'Orange Internship Programme, backend track',
+    when: '2026',
+    status: 'Completed',
+    note: 'Built and shipped the StudyCircle backend with team Vanguard-circle, working to weekly mentor reviews.',
+  },
+];

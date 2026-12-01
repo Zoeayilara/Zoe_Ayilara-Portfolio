@@ -13,7 +13,7 @@ const openables = {
   resume: profile.resume,
   ...Object.fromEntries(earlier.map((p) => [p.id, p.live])),
 };
-const sections = ['work', 'experience', 'stack', 'about', 'contact'];
+const sections = ['about', 'stack', 'skills', 'work', 'experience', 'education', 'contact'];
 const commandNames = [
   'help', 'whoami', 'ls', 'cat', 'open', 'cd', 'curl', 'history', 'date', 'contact', 'clear', 'exit', 'sudo', 'coffee',
 ];
@@ -129,7 +129,8 @@ export default function Terminal({ open, onClose, onHire }) {
         break;
       }
       case 'cd': {
-        const target = sections.find((s) => arg && s.startsWith(arg.replace(/^\.?\/?/, '')));
+        let target = sections.find((s) => arg && s.startsWith(arg.replace(/^\.?\/?/, '')));
+        if (target === 'skills') target = 'stack';
         if (target) goto(target);
         else if (arg === '..' || arg === '~' || arg === '') goto('top');
         else print(<Out tone="err">cd: no such section. Try: {sections.join(', ')}</Out>);

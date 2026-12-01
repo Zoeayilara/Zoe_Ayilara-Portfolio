@@ -353,3 +353,22 @@
     justify-content: flex-end;
   }
 }
+
+.hero.is-waiting *,
+.hero.is-waiting *::before,
+.hero.is-waiting *::after {
+  animation-play-state: paused !important;
+}
+.btn-text {
+  padding: 0 0.5rem;
+  height: 48px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.btn-text:hover {
+  color: var(--cobalt);
+  text-decoration-color: var(--cobalt);
+}

@@ -5,7 +5,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 // settling, left to right. Screen readers get the plain text.
 const GLYPHS = '01{}[]<>/\\=+*#$&%?;:';
 
-export default function Decode({ text, delay = 0, perChar = 70, cycles = 7 }) {
+export default function Decode({ text, delay = 0, perChar = 70, cycles = 7, start = true }) {
   const reduced = useReducedMotion();
   const [tick, setTick] = useState(reduced ? Infinity : -1);
 
@@ -14,6 +14,7 @@ export default function Decode({ text, delay = 0, perChar = 70, cycles = 7 }) {
       setTick(Infinity);
       return undefined;
     }
+    if (!start) return undefined;
     let id;
     const t = setTimeout(() => {
       let n = 0;
@@ -27,7 +28,7 @@ export default function Decode({ text, delay = 0, perChar = 70, cycles = 7 }) {
       clearTimeout(t);
       clearInterval(id);
     };
-  }, [reduced, text, delay, perChar, cycles]);
+  }, [reduced, text, delay, perChar, cycles, start]);
 
   return (
     <>

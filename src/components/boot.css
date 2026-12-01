@@ -1,0 +1,103 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--console-text);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  cursor: pointer;
+}
+.boot.is-leaving {
+  clip-path: inset(0 0 100% 0);
+}
+.boot-inner {
+  width: min(520px, 100% - 3rem);
+  font-size: 0.86rem;
+  transition: opacity 0.3s, transform 0.5s var(--ease-out);
+}
+.is-leaving .boot-inner {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.boot-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.boot-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--cobalt);
+  font-size: 0.75rem;
+}
+.boot-log {
+  list-style: none;
+  padding: 0;
+  min-height: 9.6em;
+  line-height: 1.6;
+}
+.boot-log li {
+  animation: boot-line 0.3s var(--ease-out) both;
+}
+.boot-log .ok {
+  color: var(--ok);
+}
+.boot-log .what {
+  color: #f6c768;
+}
+.boot-bar {
+  height: 3px;
+  margin-top: 1.25rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.boot-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cobalt), #8597ff);
+  transform-origin: 0 50%;
+  box-shadow: 0 0 12px rgba(133, 151, 255, 0.8);
+}
+.boot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+.boot-pct {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.boot-foot button {
+  color: var(--console-dim);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: color 0.2s, border-color 0.2s;
+}
+.boot-foot button:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}

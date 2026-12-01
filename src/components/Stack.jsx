@@ -1,90 +1,79 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Reveal from './Reveal';
-import { stack, featured, infera, clientWork, earlier, experience } from '../data/profile';
+import { capabilities, allTechLabels } from '../data/profile';
+import { usage, projectsUsing } from '../data/usage';
 import './stack.css';
 
-// Every place a technology shows up, built from the same data the
-// rest of the page uses.
-function useUsage() {
-  return useMemo(() => {
-    const map = {};
-    const add = (ids, label) =>
-      ids.forEach((id) => {
-        (map[id] ||= []).push(label);
-      });
-    add(featured.tech, featured.name);
-    add(infera.tech, infera.name);
-    clientWork.forEach((c) => add(c.tech, c.name));
-    earlier.forEach((p) => add(p.tech, p.name));
-    experience.forEach((e) => add(e.tech, `${e.title}, ${e.org}`));
-    Object.keys(map).forEach((k) => {
-      map[k] = [...new Set(map[k])];
-    });
-    return map;
-  }, []);
-}
+const SEGMENTS = 6;
 
 export default function Stack() {
-  const usage = useUsage();
   const [selected, setSelected] = useState('express');
-  const label = stack.flatMap((g) => g.items).find((i) => i.id === selected)?.label;
+  const label = allTechLabels[selected];
   const used = usage[selected] || [];
+  const max = Math.max(...capabilities.map((c) => projectsUsing(c.tech).length), 1);
 
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="stack-title">Stack</h2>
-          <p>Pick any tool to see where I’ve used it on this page.</p>
+          <h2 id="stack-title">Capabilities</h2>
+          <p>What I build with, grouped the way I think about a system. Tap any tool to see where it’s used.</p>
         </Reveal>
 
-        <div className="stack">
-          <Reveal className="stack-groups stagger">
-            {stack.map((g) => (
-              <div key={g.group} className="stack-group" role="group" aria-label={g.group}>
-                <h3>{g.group}</h3>
+        <div className="caps">
+          {capabilities.map((c, i) => {
+            const n = projectsUsing(c.tech).length;
+            const filled = Math.max(1, Math.round((n / max) * SEGMENTS));
+            return (
+              <Reveal as="article" key={c.path} className="cap spot" delay={(i % 3) * 70}>
+                <header className="cap-head">
+                  <span className="cap-path mono">{c.path}</span>
+                  <span className="cap-meter" aria-label={`Used in ${n} ${n === 1 ? 'project' : 'projects'} on this page`}>
+                    {Array.from({ length: SEGMENTS }, (_, s) => (
+                      <i key={s} className={s < filled ? 'on' : ''} style={{ '--s': s }} />
+                    ))}
+                  </span>
+                </header>
+                <h3>{c.title}</h3>
+                <p>{c.blurb}</p>
                 <div className="chips">
-                  {g.items.map((it, idx) => (
+                  {c.tech.map((id) => (
                     <button
-                      style={{ '--i': idx }}
-                      key={it.id}
+                      key={id}
                       type="button"
                       className="chip"
-                      aria-pressed={selected === it.id}
-                      onClick={() => setSelected(it.id)}
+                      aria-pressed={selected === id}
+                      onClick={() => setSelected(id)}
                     >
-                      {it.label}
-                      {usage[it.id] && <span className="count" aria-hidden="true">{usage[it.id].length}</span>}
+                      {allTechLabels[id]}
                     </button>
                   ))}
                 </div>
-              </div>
-            ))}
-          </Reveal>
+              </Reveal>
+            );
+          })}
+        </div>
 
-          <Reveal className="usage on-dark" delay={100}>
-            <div className="usage-q mono">
-              <span className="prompt">$</span> grep -r &quot;{label}&quot; ./zoe
-            </div>
-            <div className="usage-a mono" aria-live="polite" key={selected}>
-              {used.length ? (
-                <>
-                  {used.map((u) => (
-                    <div key={u} className="hit">
-                      <span className="file">{u}</span>
-                    </div>
-                  ))}
-                  <div className="sum">
-                    {used.length} {used.length === 1 ? 'match' : 'matches'}
-                  </div>
-                </>
-              ) : (
-                <div className="none">
-                  Not in a project on this page yet. Ask me about where I’ve used {label}.
-                </div>
-              )}
-            </div>
-          </Reveal>
+        <div className="usage on-dark" aria-live="polite">
+          <div className="usage-q mono">
+            <span className="prompt">$</span> grep -r &quot;{label}&quot; ./zoe
+          </div>
+          <div className="usage-a mono" key={selected}>
+            {used.length ? (
+              <>
+                {used.map((u) => (
+                  <span key={u} className="hit">
+                    {u}
+                  </span>
+                ))}
+                <span className="sum">
+                  {used.length} {used.length === 1 ? 'match' : 'matches'}
+                </span>
+              </>
+            ) : (
+              <span className="none">No project on this page uses {label} yet. Ask me where I’ve used it.</span>
+            )}
+          </div>
         </div>
       </div>
     </section>

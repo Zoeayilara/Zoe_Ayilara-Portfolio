@@ -4,10 +4,11 @@ import { onScroll, lockScroll, scrollToId } from '../motion/scroll';
 import './nav.css';
 
 const links = [
+  { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Skills' },
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'about', label: 'About' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 const ids = links.map((l) => l.id);

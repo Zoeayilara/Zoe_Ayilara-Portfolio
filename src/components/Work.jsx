@@ -1,42 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useInView } from '../hooks/useInView';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import Json from './Json';
 import Reveal from './Reveal';
-import { featured, infera, clientWork, earlier, allTechLabels } from '../data/profile';
+import { featured, allTechLabels } from '../data/profile';
+import WorksIndex from './WorksIndex';
 import './work.css';
-
-// Counts a metric up from zero the first time it scrolls into view.
-function Count({ value }) {
-  const reduced = useReducedMotion();
-  const [ref, inView] = useInView();
-  const target = parseFloat(value);
-  const decimals = (value.split('.')[1] || '').replace(/\D/g, '').length;
-  const suffix = value.replace(/[\d.]/g, '');
-  const [n, setN] = useState(reduced ? target : 0);
-  useEffect(() => {
-    if (!inView || reduced) return undefined;
-    let raf;
-    const t0 = performance.now();
-    const dur = 1400;
-    const tick = (now) => {
-      const p = Math.min(1, (now - t0) / dur);
-      setN(target * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduced, target]);
-  return (
-    <span ref={ref}>
-      <span className="sr-only">{value}</span>
-      <span aria-hidden="true">
-        {n.toFixed(decimals)}
-        {suffix}
-      </span>
-    </span>
-  );
-}
 
 function Architecture({ endpoint, booted }) {
   const active = new Set(['client', 'api', ...endpoint.touches]);
@@ -165,72 +133,7 @@ export default function Work() {
           <Featured />
         </Reveal>
 
-        <div className="more">
-          <Reveal as="article" className="infera spot spot-light" aria-labelledby="infera-title">
-            <p className="client-kicker">Machine learning, {infera.year}</p>
-            <h3 id="infera-title">{infera.name}</h3>
-            <p className="infera-summary">{infera.summary}</p>
-            <dl className="metrics">
-              {infera.metrics.map((m) => (
-                <div key={m.label}>
-                  <dt>{m.label}</dt>
-                  <dd>
-                    <Count value={m.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <ul className="feature-tech" aria-label="Built with">
-              {infera.tech.map((t) => (
-                <li key={t}>{allTechLabels[t]}</li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal className="client" delay={80}>
-            {clientWork.map((c) => (
-              <a key={c.id} className="client-card spot" href={c.url} target="_blank" rel="noopener noreferrer">
-                <div className="client-chrome mono" aria-hidden="true">
-                  <span className="dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="client-url">{c.domain}</span>
-                </div>
-                <div className="client-body">
-                  <p className="client-kicker">Client project, {c.year}</p>
-                  <h3>{c.name}</h3>
-                  <p>{c.summary}</p>
-                  <span className="client-visit">Visit {c.domain}</span>
-                </div>
-              </a>
-            ))}
-          </Reveal>
-
-          <Reveal className="earlier spot">
-            <h3>Earlier builds</h3>
-            <p className="earlier-note">Frontend projects from when I was learning to work with APIs.</p>
-            <ul>
-              {earlier.map((p) => (
-                <li key={p.id}>
-                  <div>
-                    <strong>{p.name}</strong>
-                    <span>{p.summary}</span>
-                  </div>
-                  <div className="earlier-links">
-                    <a className="link" href={p.live} target="_blank" rel="noopener noreferrer">
-                      Live<span className="sr-only"> demo of {p.name}</span>
-                    </a>
-                    <a className="link" href={p.repo} target="_blank" rel="noopener noreferrer">
-                      Code<span className="sr-only"> for {p.name}</span>
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+        <WorksIndex />
       </div>
     </section>
   );
