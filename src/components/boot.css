@@ -2,35 +2,47 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--console-text);
-  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
-  background-size: 24px 24px;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  overflow: hidden;
+  background: #050a14;
+  color: #e8edf5;
+  background-image: radial-gradient(circle at 1px 1px, rgba(150, 170, 215, 0.1) 1px, transparent 0),
+    radial-gradient(60% 50% at 50% 44%, rgba(91, 112, 255, 0.16), transparent 70%);
+  background-size: 24px 24px, 100% 100%;
   cursor: pointer;
+  clip-path: inset(0 0 0 0);
 }
-.boot.is-leaving {
+.boot.is-gone {
   clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.boot-inner {
-  width: min(520px, 100% - 3rem);
-  font-size: 0.86rem;
-  transition: opacity 0.3s, transform 0.5s var(--ease-out);
-}
-.is-leaving .boot-inner {
+/* leading edge of the curtain */
+.boot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #7a8cff 20%, #f0a202 50%, #7a8cff 80%, transparent);
   opacity: 0;
-  transform: translateY(-20px);
+  transition: opacity 0.2s;
 }
-.boot-title {
+.boot.is-gone::after {
+  opacity: 1;
+}
+.boot-canvas {
+  position: absolute;
+  inset: 0;
+}
+.boot-corner {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #fff;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
+  font-size: 0.78rem;
+  color: #8693a8;
 }
 .boot-mark {
   display: grid;
@@ -38,66 +50,129 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--cobalt);
+  background: #5b70ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+.boot-skip {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #b6c1d0;
   font-size: 0.75rem;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
-.boot-log {
-  list-style: none;
-  padding: 0;
-  min-height: 9.6em;
-  line-height: 1.6;
+.boot-skip:hover,
+.boot-skip:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
 }
-.boot-log li {
-  animation: boot-line 0.3s var(--ease-out) both;
-}
-.boot-log .ok {
-  color: var(--ok);
-}
-.boot-log .what {
-  color: #f6c768;
-}
-.boot-bar {
-  height: 3px;
-  margin-top: 1.25rem;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-.boot-bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--cobalt), #8597ff);
-  transform-origin: 0 50%;
-  box-shadow: 0 0 12px rgba(133, 151, 255, 0.8);
-}
-.boot-foot {
+.boot-bottom {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 2rem;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-top: 0.9rem;
+  align-items: flex-end;
+  gap: 1rem;
 }
-.boot-pct {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
+.boot-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: #b6c1d0;
   white-space: pre;
 }
-.boot-foot button {
-  color: var(--console-dim);
-  font-size: 0.78rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: color 0.2s, border-color 0.2s;
+.boot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #46c08a;
+  box-shadow: 0 0 12px #46c08a;
+  animation: fade 0.6s ease-in-out infinite alternate;
 }
-.boot-foot button:hover {
+.boot-step {
+  animation: boot-step 0.3s var(--ease-out) both;
+}
+.boot-pct {
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
 }
-@keyframes boot-line {
+.boot-pct span {
+  font-size: 0.35em;
+  color: #7a8cff;
+  margin-left: 0.08em;
+}
+.boot-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.boot-line span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5b70ff, #9fb0ff);
+  transform-origin: 0 50%;
+  box-shadow: 0 0 14px rgba(122, 140, 255, 0.9);
+}
+.boot-tagline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: #8693a8;
+  opacity: 0;
+  animation: boot-tag 0.8s 1.1s var(--ease-out) forwards;
+}
+.is-burst .boot-bottom,
+.is-burst .boot-tagline,
+.is-burst .boot-corner,
+.is-burst .boot-skip,
+.is-gone .boot-bottom,
+.is-gone .boot-tagline,
+.is-gone .boot-corner,
+.is-gone .boot-skip {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+@keyframes boot-step {
   from {
     opacity: 0;
-    transform: translateX(-6px);
+    transform: translateY(6px);
+  }
+}
+@keyframes boot-tag {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  .boot-tagline {
+    top: 66%;
+    padding: 0 2rem;
+  }
+  .boot-bottom {
+    bottom: 1.5rem;
   }
 }

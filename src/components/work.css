@@ -1,5 +1,5 @@
 .feature {
-  background: #fff;
+  background: var(--surface-solid);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: clamp(1.25rem, 3vw, 2.25rem);
@@ -55,10 +55,10 @@
   transition: background-color 0.2s, border-color 0.2s;
 }
 .ep:hover {
-  background: var(--paper);
+  background: var(--bg);
 }
 .ep[aria-selected='true'] {
-  background: var(--paper);
+  background: var(--bg);
   border-color: var(--line);
   box-shadow: inset 3px 0 0 var(--cobalt);
 }
@@ -265,7 +265,7 @@
   font-size: var(--t-xs);
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-chip);
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink-2);
 }
 
@@ -343,7 +343,7 @@
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface-solid);
   transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
 .client-card:hover {
@@ -366,7 +366,7 @@
   flex: 1;
   padding: 0.2rem 0.7rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface);
 }
 .client-body {
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -403,7 +403,7 @@
   border-radius: 20px;
   border: 1px solid var(--line);
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--surface);
 }
 .earlier h3 {
   font-size: var(--t-xl);

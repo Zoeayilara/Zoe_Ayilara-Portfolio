@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { onScroll, lockScroll, scrollToId } from '../motion/scroll';
+import { getTheme, toggleTheme } from '../motion/theme';
 import './nav.css';
 
 const links = [
@@ -19,6 +20,12 @@ export default function Nav({ onTerminal }) {
   const [scrolled, setScrolled] = useState(false);
 
   const barRef = useRef(null);
+  const [theme, setTheme] = useState(() => (typeof document !== 'undefined' ? getTheme() : 'light'));
+  useEffect(() => {
+    const on = (e) => setTheme(e.detail);
+    window.addEventListener('themechange', on);
+    return () => window.removeEventListener('themechange', on);
+  }, []);
 
   useEffect(
     () =>
@@ -80,6 +87,29 @@ export default function Nav({ onTerminal }) {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-btn"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className={theme === 'dark' ? 'is-dark' : ''}>
+              <mask id="moon-cut">
+                <rect width="24" height="24" fill="#fff" />
+                <circle className="moon-bite" cx="24" cy="4" r="8" fill="#000" />
+              </mask>
+              <circle className="sun-core" cx="12" cy="12" r="5" mask="url(#moon-cut)" />
+              <g className="sun-rays">
+                {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+                  <line key={a} x1="12" y1="1.5" x2="12" y2="4" transform={`rotate(${a} 12 12)`} />
+                ))}
+              </g>
+            </svg>
+          </button>
           <button
             type="button"
             className="term-btn mono magnetic"

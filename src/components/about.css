@@ -13,7 +13,7 @@
   aspect-ratio: 4 / 5;
   border-radius: 22px;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--inverse);
   isolation: isolate;
 }
 .portrait-frame::after {
@@ -40,7 +40,7 @@
   transform: translateX(-50%) scale(1.03);
 }
 .portrait-frame {
-  background: radial-gradient(60% 50% at 50% 42%, var(--cobalt) 0%, rgba(43, 68, 224, 0) 70%), var(--ink);
+  background: radial-gradient(60% 50% at 50% 42%, var(--cobalt) 0%, rgba(43, 68, 224, 0) 70%), var(--inverse);
 }
 .portrait-badge {
   position: absolute;
@@ -79,7 +79,7 @@
   max-width: 30ch;
 }
 .lit-text .w {
-  color: rgba(14, 26, 43, 0.16);
+  color: var(--ink-faint);
   transition: color 0.35s ease-out;
 }
 .lit-text .w.lit {

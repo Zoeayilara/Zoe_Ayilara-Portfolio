@@ -1,5 +1,5 @@
 .footer {
-  background: var(--ink);
+  background: var(--inverse);
   color: #8b97a8;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: var(--t-sm);

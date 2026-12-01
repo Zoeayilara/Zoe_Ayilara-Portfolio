@@ -47,7 +47,7 @@
   height: 100%;
   border-radius: 18px;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--inverse);
   box-shadow: 0 30px 60px -30px rgba(14, 26, 43, 0.55);
   cursor: zoom-in;
 }
@@ -101,13 +101,13 @@
   flex-direction: column;
   border-radius: 14px;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface-solid);
   animation: t-pop 0.35s var(--ease-out) both;
 }
 .cert-modal img {
   max-height: 75vh;
   object-fit: contain;
-  background: var(--paper);
+  background: var(--bg);
 }
 .cert-modal figcaption {
   display: flex;

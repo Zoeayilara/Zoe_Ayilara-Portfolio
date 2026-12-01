@@ -13,6 +13,7 @@ import Certificates from './components/Certificates';
 import Education from './components/Education';
 import { initScroll, scrollToId } from './motion/scroll';
 import { initSpotlight, initMagnetic } from './motion/pointer';
+import { watchSystemTheme } from './motion/theme';
 
 const isTyping = (el) =>
   el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
@@ -30,6 +31,7 @@ export default function App() {
     initScroll();
     initSpotlight();
     initMagnetic();
+    watchSystemTheme();
   }, []);
 
   useEffect(() => {

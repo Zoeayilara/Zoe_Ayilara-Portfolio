@@ -23,7 +23,7 @@
   padding: 1.25rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--surface);
   transition: border-color 0.3s, transform 0.45s var(--ease-out);
 }
 .edu-item:hover {
@@ -41,7 +41,7 @@
   height: 46px;
   margin-left: 0.6rem;
   border-radius: 12px;
-  background: var(--ink);
+  background: var(--inverse);
   color: #fff;
   font-weight: 700;
   font-size: 0.85rem;

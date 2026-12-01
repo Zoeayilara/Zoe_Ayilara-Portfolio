@@ -53,7 +53,7 @@
   height: 14px;
   border-radius: 50%;
   border: 2px solid var(--ink);
-  background: var(--paper);
+  background: var(--bg);
   transition: background-color 0.25s, border-color 0.25s, transform 0.3s var(--ease-out);
 }
 .commit.lit .commit-dot {

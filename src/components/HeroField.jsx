@@ -10,7 +10,12 @@ import { useEffect, useRef } from 'react';
 const GAP = 24;
 const OFFSET = 1; // matches the CSS radial-gradient dot position
 const RADIUS = 150;
-const COBALT = [43, 68, 224];
+let COBALT = [43, 68, 224];
+const readCobalt = () => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--field-rgb');
+  const parts = v.split(',').map((n) => parseInt(n, 10));
+  if (parts.length === 3 && parts.every(Number.isFinite)) COBALT = parts;
+};
 const AMBER = [240, 162, 2];
 
 export default function HeroField() {
@@ -22,6 +27,9 @@ export default function HeroField() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return undefined;
 
+    readCobalt();
+    const onTheme = () => requestAnimationFrame(readCobalt);
+    window.addEventListener('themechange', onTheme);
     const ctx = canvas.getContext('2d');
     let w = 0;
     let h = 0;
@@ -240,6 +248,7 @@ export default function HeroField() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('themechange', onTheme);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);

@@ -10,7 +10,7 @@
   padding: 1.4rem 1.4rem 1.5rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--surface);
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), border-color 0.3s;
 }
 .cap:hover {
@@ -78,7 +78,7 @@
   padding: 0.38rem 0.75rem;
   border-radius: var(--radius-chip);
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface-solid);
   font-weight: 550;
   font-size: var(--t-xs);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
@@ -90,9 +90,9 @@
   transform: scale(0.95);
 }
 .chip[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--inverse);
   border-color: var(--ink);
-  color: var(--paper);
+  color: var(--on-inverse);
 }
 .usage {
   position: sticky;

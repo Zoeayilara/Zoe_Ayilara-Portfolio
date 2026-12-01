@@ -16,6 +16,22 @@
   --ok: #46c08a;
   --err: #ff7a6b;
 
+  --bg: #eceef1;
+  --surface: rgba(255, 255, 255, 0.6);
+  --surface-solid: #ffffff;
+  --surface-2: #e9ecf0;
+  --inverse: #0e1a2b;
+  --on-inverse: #eceef1;
+  --btn-bg: #0e1a2b;
+  --btn-fg: #eceef1;
+  --dot: rgba(14, 26, 43, 0.09);
+  --nav-bg: rgba(236, 238, 241, 0.78);
+  --ink-faint: rgba(14, 26, 43, 0.16);
+  --hover: rgba(14, 26, 43, 0.05);
+  --field-rgb: 43, 68, 224;
+  --glow: 0 0 0 transparent;
+  color-scheme: light;
+
   --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
@@ -51,7 +67,7 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--t-md);
@@ -59,7 +75,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* blueprint grid, very faint */
-  background-image: radial-gradient(circle at 1px 1px, rgba(14, 26, 43, 0.09) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
   background-size: 24px 24px;
 }
 img,
@@ -137,7 +153,7 @@ a {
   left: 1rem;
   top: -100px;
   z-index: 100;
-  background: var(--ink);
+  background: var(--inverse);
   color: #fff;
   padding: 0.6rem 1rem;
   border-radius: 8px;
@@ -163,8 +179,8 @@ a {
   transform: translateY(1px) scale(0.99);
 }
 .btn-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 6px 18px -8px rgba(14, 26, 43, 0.6);
 }
 .btn-primary:hover {
@@ -172,11 +188,11 @@ a {
 }
 .btn-ghost {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--surface);
 }
 .btn-ghost:hover {
   border-color: var(--ink);
-  background: #fff;
+  background: var(--surface-solid);
 }
 .link {
   background-image: linear-gradient(currentColor, currentColor);
@@ -350,4 +366,113 @@ html.lenis body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Dark theme ----------
+   Deep navy rather than black, so the blueprint feel survives. Cobalt is
+   lifted for contrast and the console panels sit one step darker than the
+   page so they still read as "terminal". */
+:root[data-theme='dark'] {
+  --bg: #0a1120;
+  --paper: #0a1120;
+  --paper-2: #141e33;
+  --surface: rgba(20, 31, 52, 0.66);
+  --surface-solid: #111b2e;
+  --surface-2: #172238;
+  --line: #24324d;
+  --ink: #e8edf5;
+  --ink-2: #b6c1d0;
+  --graphite: #8693a8;
+  --cobalt: #7a8cff;
+  --cobalt-soft: rgba(122, 140, 255, 0.16);
+  --inverse: #050a14;
+  --on-inverse: #e8edf5;
+  --btn-bg: #5b70ff;
+  --btn-fg: #ffffff;
+  --console: #060c18;
+  --console-2: #0c1527;
+  --dot: rgba(150, 170, 215, 0.11);
+  --nav-bg: rgba(10, 17, 32, 0.78);
+  --ink-faint: rgba(232, 237, 245, 0.14);
+  --hover: rgba(255, 255, 255, 0.05);
+  --field-rgb: 122, 140, 255;
+  --glow: 0 0 40px -6px rgba(91, 112, 255, 0.45);
+  color-scheme: dark;
+}
+:root[data-theme='dark'] .console,
+:root[data-theme='dark'] .ep-panel,
+:root[data-theme='dark'] .usage,
+:root[data-theme='dark'] .payload {
+  box-shadow: 0 0 0 1px rgba(122, 140, 255, 0.14), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+:root[data-theme='dark'] .btn-primary:hover {
+  background: #7a8cff;
+  box-shadow: var(--glow);
+}
+:root[data-theme='dark'] .method-GET {
+  color: var(--ok);
+}
+:root[data-theme='dark'] .method-POST {
+  color: var(--amber);
+}
+:root[data-theme='dark'] .method-JOB {
+  color: #9fb0ff;
+}
+:root[data-theme='dark'] .feature,
+:root[data-theme='dark'] .cap,
+:root[data-theme='dark'] .edu-item,
+:root[data-theme='dark'] .earlier,
+:root[data-theme='dark'] .client-card {
+  border-color: var(--line);
+}
+:root[data-theme='dark'] .cap:hover,
+:root[data-theme='dark'] .edu-item:hover {
+  border-color: rgba(122, 140, 255, 0.45);
+  box-shadow: var(--glow);
+}
+:root[data-theme='dark'] .hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  z-index: -2;
+  background: radial-gradient(50% 60% at 70% 100%, rgba(91, 112, 255, 0.18), transparent 70%);
+  pointer-events: none;
+}
+:root[data-theme='dark'] .contact {
+  background-color: var(--inverse);
+  border-top: 1px solid var(--line);
+}
+:root[data-theme='dark'] .portrait-frame {
+  box-shadow: 0 0 0 1px rgba(122, 140, 255, 0.2), var(--glow);
+}
+:root[data-theme='dark'] .stats dd {
+  text-shadow: 0 0 30px rgba(122, 140, 255, 0.4);
+}
+
+/* Theme switch: a circle grows from the toggle (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html {
+  transition: background-color 0.3s;
+}
+:root[data-theme='dark'] .chip[aria-pressed='true'] {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: #fff;
+}
+:root[data-theme='dark'] .brand-mark,
+:root[data-theme='dark'] .term-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+:root[data-theme='dark'] .brand:hover .brand-mark,
+:root[data-theme='dark'] .term-btn:hover {
+  background: var(--btn-bg);
+}
+:root[data-theme='dark'] .ep[aria-selected='true'] {
+  background: var(--surface-2);
 }

@@ -1,6 +1,6 @@
 .contact {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--inverse);
+  color: var(--on-inverse);
   background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
   background-size: 24px 24px;
 }
@@ -83,11 +83,11 @@
   margin-top: 0.25rem;
 }
 .contact .btn-primary {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--on-inverse);
+  color: var(--inverse);
 }
 .contact .btn-primary:hover {
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
 }
 .contact .btn-primary:disabled {
