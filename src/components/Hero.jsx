@@ -1,50 +1,89 @@
 import { useEffect, useRef } from 'react';
-import ApiConsole from './ApiConsole';
-import HeroField from './HeroField';
-import Decode from './Decode';
+import Logo from './Logo';
+import zoe from '../assets/zoe.webp';
 import { profile } from '../data/profile';
 import { onScroll, clamp } from '../motion/scroll';
 import './hero.css';
 
-export default function Hero({ ready = true }) {
-  const copyRef = useRef(null);
-  const consoleRef = useRef(null);
+const inner = ['node', 'django', 'postgres', 'react', 'python', 'docker'];
+const outer = ['express', 'fastapi', 'prisma', 'firebase', 'typescript', 'git', 'mysql', 'render'];
 
-  // As you scroll away, the copy drifts up and fades and the console
-  // tilts back slightly, so the hero hands off to the page instead of
-  // just scrolling out.
+function Ring({ ids, className }) {
+  return (
+    <div className={`ring ${className}`} aria-hidden="true">
+      {ids.map((id, i) => (
+        <span key={id} className="orb" style={{ '--a': `${(360 / ids.length) * i}deg` }}>
+          <span className="orb-chip">
+            <Logo id={id} size={22} />
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function Hero({ ready = true }) {
+  const heroRef = useRef(null);
+  const copyRef = useRef(null);
+  const orbitRef = useRef(null);
+
+  // A soft light follows the cursor, and the orbit leans towards it.
+  useEffect(() => {
+    const hero = heroRef.current;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!hero || !fine || reduced) return undefined;
+    let raf = 0;
+    let e = null;
+    const onMove = (ev) => {
+      e = ev;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--gx', `${e.clientX - r.left}px`);
+        hero.style.setProperty('--gy', `${e.clientY - r.top}px`);
+        const o = orbitRef.current;
+        if (o) {
+          const or = o.getBoundingClientRect();
+          const dx = (e.clientX - (or.left + or.width / 2)) / or.width;
+          const dy = (e.clientY - (or.top + or.height / 2)) / or.height;
+          o.style.setProperty('--rx', `${clamp(-dy * 10, -10, 10)}deg`);
+          o.style.setProperty('--ry', `${clamp(dx * 12, -12, 12)}deg`);
+        }
+      });
+    };
+    hero.addEventListener('pointermove', onMove, { passive: true });
+    return () => hero.removeEventListener('pointermove', onMove);
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     return onScroll((y, vh) => {
       const p = clamp(y / (vh * 0.9));
-      if (p >= 1 && copyRef.current?.dataset.done) return;
       if (copyRef.current) {
-        copyRef.current.style.transform = `translate3d(0, ${p * -60}px, 0)`;
-        copyRef.current.style.opacity = String(1 - p * 0.85);
-        copyRef.current.dataset.done = p >= 1 ? '1' : '';
+        copyRef.current.style.transform = `translate3d(0, ${p * -50}px, 0)`;
+        copyRef.current.style.opacity = String(1 - p * 0.8);
       }
-      if (consoleRef.current && window.innerWidth > 960) {
-        consoleRef.current.style.transform = `perspective(1200px) translate3d(0, ${p * -30}px, 0) rotateX(${p * 8}deg) scale(${1 - p * 0.04})`;
-      }
+      if (orbitRef.current) orbitRef.current.style.setProperty('--sy', `${p * 60}px`);
     });
   }, []);
 
   return (
-    <section className={`hero ${ready ? '' : 'is-waiting'}`} id="top" aria-labelledby="hero-name">
-      <HeroField />
+    <section ref={heroRef} className={`hero ${ready ? 'is-ready' : 'is-waiting'}`} id="top" aria-labelledby="hero-name">
+      <div className="hero-glow" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy" ref={copyRef}>
-          <p className="hero-status">
-            <span className="pulse" aria-hidden="true" />
-            Available for backend and freelance work
+          <p className="hero-hello">
+            <span className="wave" aria-hidden="true" />
+            Hi, I’m Zoe. Welcome to my portfolio.
           </p>
           <h1 id="hero-name" className="hero-name">
             <span className="line">
-              <Decode text="Zoe" delay={150} start={ready} />
+              <span>Backend</span>
             </span>
             <span className="line">
-              <Decode text="Ayilara" delay={260} start={ready} />
-              <span className="name-caret" aria-hidden="true" />
+              <span>developer.</span>
             </span>
           </h1>
           <p className="hero-tagline">{profile.tagline}</p>
@@ -60,10 +99,20 @@ export default function Hero({ ready = true }) {
               Download CV
             </a>
           </div>
-          <p className="hero-hint">Move your cursor over the grid. Click it, too.</p>
         </div>
-        <div className="hero-console" ref={consoleRef}>
-          <ApiConsole ready={ready} />
+
+        <div className="orbit" ref={orbitRef}>
+          <div className="orbit-tilt">
+            <Ring ids={outer} className="ring-outer" />
+            <Ring ids={inner} className="ring-inner" />
+            <div className="orbit-core">
+              <img src={zoe} alt="Zoe Ayilara" width="375" height="666" fetchpriority="high" />
+            </div>
+            <span className="orbit-tag orbit-tag-a">
+              <span className="pulse" aria-hidden="true" /> Open to work
+            </span>
+            <span className="orbit-tag orbit-tag-b">Based in Nigeria</span>
+          </div>
         </div>
       </div>
     </section>

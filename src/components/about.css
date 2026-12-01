@@ -1,79 +1,42 @@
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
   gap: clamp(2rem, 6vw, 5.5rem);
   align-items: start;
 }
-.portrait {
+.about-side {
   position: sticky;
   top: calc(var(--nav-h) + 2rem);
 }
-.portrait-frame {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--inverse);
-  isolation: isolate;
+.about-side h2 {
+  font-size: var(--t-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 800;
 }
-.portrait-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
-  z-index: -1;
+.now {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.25rem;
 }
-.portrait-frame img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 94%;
-  width: auto;
-  max-width: none;
-  z-index: 1;
-  transition: transform 0.8s var(--ease-out);
+.now li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
 }
-.portrait:hover .portrait-frame img {
-  transform: translateX(-50%) scale(1.03);
-}
-.portrait-frame {
-  background: radial-gradient(60% 50% at 50% 42%, var(--cobalt) 0%, rgba(43, 68, 224, 0) 70%), var(--inverse);
-}
-.portrait-badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.7rem 0.35rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(14, 26, 43, 0.75);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.portrait-cap {
-  display: flex;
-  flex-direction: column;
-  margin-top: 0.9rem;
-}
-.portrait-cap span {
+.now span {
+  font-size: var(--t-xs);
   color: var(--graphite);
-  font-size: var(--t-sm);
 }
-.about-head {
-  margin-bottom: 1.5rem;
+.now strong {
+  font-weight: 600;
 }
 .lit-text {
-  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
-  line-height: 1.28;
+  font-size: clamp(1.55rem, 2.7vw, 2.5rem);
+  line-height: 1.25;
   letter-spacing: -0.025em;
   font-weight: 650;
   max-width: 30ch;
@@ -98,9 +61,9 @@
   flex-direction: column;
 }
 .stats dd {
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
   line-height: 1;
   color: var(--cobalt);
 }
@@ -118,12 +81,10 @@
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .portrait {
+  .about-side {
     position: static;
-    max-width: 340px;
   }
   .stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
   }
 }

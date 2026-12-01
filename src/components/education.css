@@ -44,7 +44,9 @@
   background: var(--inverse);
   color: #fff;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
 }
 .edu-top {
   display: flex;
@@ -77,7 +79,7 @@
   margin-top: 0.3rem;
   font-weight: 600;
 }
-.edu-award .mono {
+.edu-award .edu-when {
   margin-left: 0.5rem;
   font-size: 0.8rem;
   font-weight: 500;

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
-import Json from './Json';
 import { profile } from '../data/profile';
 import { onScroll, clamp } from '../motion/scroll';
 import './contact.css';
@@ -82,12 +81,6 @@ export default function Contact({ prefill }) {
     } catch {
       setStatus({ phase: 'error', code: 0 });
     }
-  };
-
-  const payload = {
-    from: form.name || null,
-    reply_to: form.email || null,
-    message: form.message ? (form.message.length > 90 ? `${form.message.slice(0, 90)}…` : form.message) : null,
   };
 
   return (
@@ -176,41 +169,26 @@ export default function Contact({ prefill }) {
             </div>
           </Reveal>
 
-          <Reveal className={`payload on-dark is-${status.phase}`} delay={100} aria-hidden="true">
-            <div className="payload-head mono">
-              <span className="method method-POST">POST</span>
-              <span>/contact</span>
-              <span className={`payload-state ${status.phase}`}>
-                {status.phase === 'sent'
-                  ? '202 Accepted'
-                  : status.phase === 'error'
-                    ? `${status.code || 'Network'} error`
-                    : status.phase === 'sending'
-                      ? 'sending…'
-                      : 'draft'}
-              </span>
-            </div>
-            <div className="payload-body">
-              <pre className="mono" key={status.phase === 'sent' ? 'sent' : 'draft'}>
-                {status.phase === 'sent' ? <Json value={{ ok: true, status: 'delivered', reply: 'by email' }} /> : <Json value={payload} />}
-              </pre>
-              <span className="payload-packet" aria-hidden="true" />
-            </div>
-            <p className="payload-note">This is the request your message becomes. It updates as you type.</p>
+          <Reveal className="reach" delay={100}>
+            <h3>Other ways to reach me</h3>
+            <a className="reach-row" href={`mailto:${profile.email}`}>
+              <span>Email</span>
+              <strong>{profile.email}</strong>
+            </a>
+            <a className="reach-row" href={profile.github} target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <strong>github.com/Zoeayilara</strong>
+            </a>
+            <a className="reach-row" href={profile.resume} target="_blank" rel="noopener noreferrer">
+              <span>CV</span>
+              <strong>Download my résumé</strong>
+            </a>
+            <p className="reach-note">
+              <span className="pulse" aria-hidden="true" /> Taking new projects. Replies usually within a day.
+            </p>
           </Reveal>
         </div>
 
-        <div className="contact-links">
-          <a className="link" href={profile.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a className="link" href={profile.resume} target="_blank" rel="noopener noreferrer">
-            Résumé (PDF)
-          </a>
-          <a className="link" href={`mailto:${profile.email}`}>
-            Email
-          </a>
-        </div>
       </div>
     </section>
   );

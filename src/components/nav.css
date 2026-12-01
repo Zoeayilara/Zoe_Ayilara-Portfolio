@@ -33,9 +33,9 @@
   border-radius: 9px;
   background: var(--inverse);
   color: var(--on-inverse);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
   transition: background-color 0.25s, transform 0.4s var(--ease-out);
 }
 .brand:hover .brand-mark {

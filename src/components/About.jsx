@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import Reveal from './Reveal';
 import Count from './Count';
-import zoe from '../assets/zoe.webp';
-import { profile, works, stack, infera } from '../data/profile';
+import { works, stack, infera } from '../data/profile';
 import { onScroll, clamp } from '../motion/scroll';
 import './about.css';
 
@@ -59,23 +58,29 @@ export default function About() {
   return (
     <section className="section about" id="about" aria-labelledby="about-title">
       <div className="wrap about-grid">
-        <Reveal className="portrait">
-          <div className="portrait-frame spot spot-light">
-            <img src={zoe} alt="Portrait of Zoe Ayilara" width="375" height="666" loading="lazy" decoding="async" />
-            <span className="portrait-badge mono" aria-hidden="true">
-              <span className="pulse" /> api
-            </span>
-          </div>
-          <div className="portrait-cap">
-            <strong>{profile.name}</strong>
-            <span>Backend developer · Iwo, Nigeria</span>
-          </div>
+        <Reveal className="about-side">
+          <h2 id="about-title">About me</h2>
+          <ul className="now">
+            <li>
+              <span>Studying</span>
+              <strong>Computer Science, final year</strong>
+            </li>
+            <li>
+              <span>Building</span>
+              <strong>Backends for clients and my own products</strong>
+            </li>
+            <li>
+              <span>Leading</span>
+              <strong>NACOS hardware unit, Bowen</strong>
+            </li>
+            <li>
+              <span>Open to</span>
+              <strong>Contracts, freelance, internships</strong>
+            </li>
+          </ul>
         </Reveal>
 
         <div className="about-copy">
-          <Reveal as="div" className="section-head about-head">
-            <h2 id="about-title">About</h2>
-          </Reveal>
           <ScrollLit text={story} />
           <dl className="stats">
             {stats.map((s) => (
@@ -89,8 +94,8 @@ export default function About() {
             ))}
           </dl>
           <p className="about-more">
-            Outside client work I run the hardware unit for NACOS at Bowen, and I’ve taught classmates
-            OOP and graph theory, which is mostly how I learned to explain a system in plain words.
+            I’ve taught classmates OOP and graph theory, which is mostly how I learned to explain a
+            system in plain words. That habit shows up in every handover I write.
           </p>
         </div>
       </div>

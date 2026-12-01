@@ -1,22 +1,33 @@
 .footer {
   background: var(--inverse);
   color: #8b97a8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: var(--t-sm);
+  overflow: hidden;
 }
 .footer-inner {
+  padding-block: 2.5rem 1.75rem;
+}
+.footer-big {
+  font-size: clamp(2.75rem, 10vw, 9rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 237, 245, 0.22);
+  margin-bottom: 2rem;
+  white-space: nowrap;
+}
+.footer-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.footer-meta {
+.footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  font-size: 0.78rem;
-}
-.footer-meta button {
+  gap: 1.5rem;
   color: #c6cfdb;
+  font-weight: 600;
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
+import Marquee from './components/Marquee';
 import Work from './components/Work';
 import Experience from './components/Experience';
 import Stack from './components/Stack';
@@ -67,6 +68,7 @@ export default function App() {
       <Nav onTerminal={openTerminal} />
       <main id="main" aria-busy={!ready}>
         <Hero ready={ready} />
+        <Marquee />
         <About />
         <Stack />
         <Work />
@@ -75,7 +77,7 @@ export default function App() {
         <Education />
         <Contact prefill={prefill} />
       </main>
-      <Footer onTerminal={openTerminal} />
+      <Footer />
       <Terminal open={termOpen} onClose={closeTerminal} onHire={hire} />
     </>
   );

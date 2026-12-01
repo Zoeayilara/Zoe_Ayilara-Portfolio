@@ -42,7 +42,8 @@
   padding-left: 1.25rem;
 }
 .work-n {
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--graphite);
   padding-top: 0.55rem;
   transition: color 0.3s;

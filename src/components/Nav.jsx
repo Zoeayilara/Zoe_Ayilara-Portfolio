@@ -112,16 +112,6 @@ export default function Nav({ onTerminal }) {
           </button>
           <button
             type="button"
-            className="term-btn mono magnetic"
-            onClick={onTerminal}
-            aria-label="Open terminal (shortcut: backtick)"
-            title="Open terminal  ( ` )"
-          >
-            <span aria-hidden="true">&gt;_</span>
-            <kbd aria-hidden="true">`</kbd>
-          </button>
-          <button
-            type="button"
             className="menu-btn"
             aria-expanded={open}
             aria-controls="nav-links"

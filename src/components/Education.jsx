@@ -13,7 +13,7 @@ export default function Education() {
         <ol className="edu">
           {education.map((e, i) => (
             <Reveal as="li" key={e.school} className="edu-item spot" delay={i * 90}>
-              <span className="edu-badge mono" aria-hidden="true">
+              <span className="edu-badge" aria-hidden="true">
                 {e.short}
               </span>
               <div className="edu-body">
@@ -25,7 +25,7 @@ export default function Education() {
                   </span>
                 </div>
                 <p className="edu-award">
-                  {e.award} <span className="mono">{e.when}</span>
+                  {e.award} <span className="edu-when">{e.when}</span>
                 </p>
                 <p className="edu-note">{e.note}</p>
               </div>

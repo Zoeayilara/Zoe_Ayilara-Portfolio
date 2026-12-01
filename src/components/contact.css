@@ -1,8 +1,8 @@
 .contact {
   background: var(--inverse);
   color: var(--on-inverse);
-  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(60% 50% at 90% 0%, rgba(91, 112, 255, 0.28), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(240, 162, 2, 0.12), transparent 70%);
 }
 .contact-head {
   max-width: 44rem;
@@ -103,52 +103,6 @@
 .failed {
   color: var(--err);
 }
-.payload {
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  background: #0a1422;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-.payload-head {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.85rem 1.1rem;
-  font-size: 0.8rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-.payload-state {
-  margin-left: auto;
-  color: var(--console-dim);
-}
-.payload-state.sent {
-  color: var(--ok);
-}
-.payload-state.error {
-  color: var(--err);
-}
-.payload-body {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-}
-.payload pre {
-  margin: 0;
-  padding: 1rem 1.1rem;
-  font-size: 0.8rem;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--console-text);
-}
-.payload-note {
-  padding: 0.9rem 1.1rem;
-  font-size: var(--t-xs);
-  color: var(--console-dim);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -160,10 +114,7 @@
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .payload {
-    display: none;
   }
-}
 
 .trap {
   position: absolute;
@@ -179,76 +130,54 @@
 .contact {
   will-change: clip-path;
 }
-.payload {
-  position: relative;
+
+.reach {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.payload::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, var(--amber), transparent);
-  opacity: 0;
+.reach h3 {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
 }
-.payload.is-sending::after {
-  opacity: 1;
-  animation: sweep 1s linear infinite;
+.reach-row {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: padding 0.4s var(--ease-out);
 }
-.payload-packet {
-  position: absolute;
-  left: 1.1rem;
-  top: 1.2rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 18px var(--amber);
-  opacity: 0;
+.reach-row span {
+  font-size: var(--t-xs);
+  color: #8b97a8;
 }
-.payload.is-sent .payload-packet {
-  animation: fly 0.9s var(--ease-out) both;
+.reach-row strong {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
 }
-.payload.is-sent pre {
-  animation: settle 0.6s 0.35s var(--ease-out) both;
+.reach-row:hover {
+  padding-left: 0.5rem;
 }
-.payload.is-sent .payload-state {
-  animation: flash 1.2s var(--ease-out);
+.reach-row:hover strong {
+  color: #9fb0ff;
 }
-@keyframes sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(250%);
-  }
+.reach-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: var(--t-sm);
+  color: #b8c2d0;
 }
-@keyframes fly {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(420px, -60px) scale(0.4);
-  }
-}
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-@keyframes flash {
-  0%,
-  100% {
-    text-shadow: none;
-  }
-  30% {
-    text-shadow: 0 0 12px var(--ok);
+@media (max-width: 860px) {
+  .reach {
+    display: flex;
   }
 }

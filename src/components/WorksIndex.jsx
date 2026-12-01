@@ -80,7 +80,7 @@ export default function WorksIndex() {
                 onFocus={() => setActive(w.id)}
                 onBlur={() => setActive(null)}
               >
-                <span className="work-n mono">{String(i + 1).padStart(2, '0')}</span>
+                <span className="work-n">{String(i + 1).padStart(2, '0')}</span>
                 <span className="work-main">
                   <span className="work-name">{w.name}</span>
                   <span className="work-sum">{w.summary}</span>
@@ -94,13 +94,13 @@ export default function WorksIndex() {
                 </span>
                 <span className="work-meta">
                   <span>{w.kind}</span>
-                  <span className="mono">{w.year}</span>
+                  <span>{w.year}</span>
                   <span className="work-go">{w.live ? 'Open site' : w.repo ? 'View code' : 'Private repo'}</span>
                 </span>
                 <img className="work-thumb" src={coverFor(w.cover)} alt="" loading="lazy" width="800" height="600" />
               </Row>
               {w.repo && w.live && (
-                <a className="work-code link mono" href={w.repo} target="_blank" rel="noopener noreferrer">
+                <a className="work-code link" href={w.repo} target="_blank" rel="noopener noreferrer">
                   Code<span className="sr-only"> for {w.name}</span>
                 </a>
               )}

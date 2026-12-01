@@ -43,7 +43,7 @@ export default function Experience() {
       <div className="wrap">
         <Reveal className="section-head">
           <h2 id="exp-title">Experience</h2>
-          <p>Newest first, written the way I’d write a commit log.</p>
+          <p>Where I’ve worked and what I shipped there.</p>
         </Reveal>
 
         <div className="log" ref={ref}>
@@ -55,8 +55,7 @@ export default function Experience() {
               <div className="commit-rail" aria-hidden="true">
                 <span className="commit-dot" />
               </div>
-              <div className="commit-meta mono">
-                <span className="hash">{e.hash}</span>
+              <div className="commit-meta">
                 <span className="when">{e.when}</span>
               </div>
               <div className="commit-body">
@@ -77,13 +76,12 @@ export default function Experience() {
             <div className="commit-rail" aria-hidden="true">
               <span className="commit-dot" />
             </div>
-            <div className="commit-meta mono">
-              <span className="hash">0000001</span>
+            <div className="commit-meta">
               <span className="when">2023</span>
             </div>
             <div className="commit-body">
               <h3>
-                Initial commit<span className="org"> at Bowen University</span>
+                Where it started<span className="org"> at Bowen University</span>
               </h3>
               <p className="team">Started a B.Sc. in Computer Science. Now in final year.</p>
             </div>

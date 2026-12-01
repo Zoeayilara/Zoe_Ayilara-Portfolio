@@ -1,121 +1,135 @@
-import { useEffect, useState } from 'react';
-import { useInView } from '../hooks/useInView';
-import Json from './Json';
+import { useState } from 'react';
 import Reveal from './Reveal';
-import { featured, allTechLabels } from '../data/profile';
+import Logo from './Logo';
 import WorksIndex from './WorksIndex';
+import { featured } from '../data/profile';
 import './work.css';
 
-function Architecture({ endpoint, booted }) {
-  const active = new Set(['client', 'api', ...endpoint.touches]);
-  // Background jobs don't start at the client.
-  if (endpoint.method === 'JOB') active.delete('client');
+const features = [
+  { area: 'dash', title: 'One-call dashboard', text: 'Stats, circles, streaks and upcoming tasks load together, so the screen renders once.' },
+  { area: 'invite', title: 'Invites that work logged out', text: 'Anyone can preview a circle from a link before signing up. Invites also go out by email.' },
+  { area: 'remind', title: 'Reminders on a budget', text: 'Tasks due in 24 hours and sessions in 30 minutes get reminders, on a schedule tuned to stay within free-tier limits.' },
+  { area: 'cal', title: 'Google Calendar sync', text: 'Sessions and deadlines sync to Google Calendar through a secure sign-in flow.' },
+  { area: 'cap', title: 'Member caps that hold', text: 'Circle limits are enforced on the server for every join, not just hidden in the UI.' },
+];
+
+function Mockup({ area }) {
   return (
-    <div className={`arch ${booted ? 'is-booted' : ''}`} aria-hidden="true">
-      <div className="arch-track">
-        {featured.nodes.map((n, idx) => (
-          <div key={n.id} className={`arch-node ${active.has(n.id) ? 'on' : ''}`} style={{ '--i': idx }}>
-            <strong>{n.label}</strong>
-            <span>{n.note}</span>
-          </div>
-        ))}
-        {booted && (
-          <span key={endpoint.path} className={`packet ${endpoint.method === 'JOB' ? 'from-api' : ''}`} />
-        )}
+    <div className={`mock area-${area || 'none'}`} aria-hidden="true">
+      <div className="mock-bar">
+        <span className="mock-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="mock-url">studycircle</span>
       </div>
-      <div className="arch-side">
-        {featured.sidecars.map((s, idx) => (
-          <div key={s.id} className={`arch-chip ${active.has(s.id) ? 'on' : ''}`} style={{ '--i': idx + 4 }}>
-            <strong>{s.label}</strong>
-            <span>{s.note}</span>
+      <div className="mock-body">
+        <aside className="mock-side">
+          <span className="mock-logo">SC</span>
+          {['#5b70ff', '#f0a202', '#46c08a', '#ff7a6b'].map((c) => (
+            <span key={c} className="mock-circle" style={{ background: c }} />
+          ))}
+          <span className="mock-add" data-a="cap">+</span>
+        </aside>
+        <div className="mock-main">
+          <p className="mock-hi">Good evening, Zoe</p>
+          <div className="mock-stats" data-a="dash">
+            <div>
+              <strong>3</strong>
+              <span>circles</span>
+            </div>
+            <div>
+              <strong>4</strong>
+              <span>tasks due</span>
+            </div>
+            <div className="streak">
+              <strong>12</strong>
+              <span>day streak</span>
+            </div>
           </div>
-        ))}
+          <div className="mock-cards">
+            <div className="mock-card" data-a="dash">
+              <span className="mock-k">Up next</span>
+              <b>Graph theory past questions</b>
+              <span className="mock-bar-p">
+                <i style={{ width: '64%' }} />
+              </span>
+            </div>
+            <div className="mock-card" data-a="cal">
+              <span className="mock-k">
+                <Logo id="gcal" size={12} /> Synced
+              </span>
+              <b>CSC 405 revision, 7:00 PM</b>
+              <span className="mock-avatars">
+                <i />
+                <i />
+                <i />
+                <em>+3</em>
+              </span>
+            </div>
+          </div>
+          <div className="mock-invite" data-a="invite">
+            <span>Invite link</span>
+            <b>Compilers squad, 3 spots left</b>
+            <span className="mock-btn">Join</span>
+          </div>
+          <div className="mock-limit" data-a="cap">
+            <span>Members</span>
+            <span className="mock-meter">
+              <i style={{ width: '62%' }} />
+            </span>
+            <b>5 / 8</b>
+          </div>
+        </div>
+      </div>
+      <div className="mock-toast" data-a="remind">
+        <span className="pulse" />
+        Reminder sent: session starts in 30 min
       </div>
     </div>
   );
 }
 
 function Featured() {
-  const [i, setI] = useState(0);
-  const [panelRef, booted] = useInView({ rootMargin: '0px 0px -25% 0px' });
-  const ep = featured.endpoints[i];
-
-  const onKey = (e) => {
-    const n = featured.endpoints.length;
-    let next = null;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
-    if (e.key === 'Home') next = 0;
-    if (e.key === 'End') next = n - 1;
-    if (next !== null) {
-      e.preventDefault();
-      setI(next);
-      document.getElementById(`ep-${next}`)?.focus();
-    }
-  };
-
+  const [area, setArea] = useState(null);
   return (
     <article className="feature spot" aria-labelledby="feature-title">
-      <header className="feature-head">
-        <div>
-          <p className="feature-kicker">
-            Featured project, {featured.year}. My role: {featured.role.toLowerCase()}.
-          </p>
-          <h3 id="feature-title">{featured.name}</h3>
-          <p className="feature-summary">{featured.summary}</p>
-        </div>
-        <a className="btn btn-primary magnetic" href={featured.live} target="_blank" rel="noopener noreferrer">
-          Open the live app
-        </a>
-      </header>
-
-      <div className="explorer">
-        <div className="ep-list" role="tablist" aria-label="StudyCircle endpoints" aria-orientation="vertical" onKeyDown={onKey}>
-          <p className="ep-hint">Pick a request to see how it moves through the system.</p>
-          {featured.endpoints.map((e, idx) => (
-            <button
-              key={e.path}
-              id={`ep-${idx}`}
-              type="button"
-              role="tab"
-              aria-selected={i === idx}
-              aria-controls="ep-panel"
-              tabIndex={i === idx ? 0 : -1}
-              className="ep"
-              onClick={() => setI(idx)}
-            >
-              <span className={`method method-${e.method}`}>{e.method}</span>
-              <span className="ep-path mono">{e.path}</span>
-              <span className="ep-title">{e.title}</span>
-            </button>
+      <div className="feature-copy">
+        <p className="feature-kicker">Featured project, {featured.year}</p>
+        <h3 id="feature-title">{featured.name}</h3>
+        <p className="feature-summary">{featured.summary}</p>
+        <ul className="feature-list" onMouseLeave={() => setArea(null)}>
+          {features.map((f) => (
+            <li key={f.area}>
+              <button
+                type="button"
+                className={area === f.area ? 'is-on' : ''}
+                onMouseEnter={() => setArea(f.area)}
+                onFocus={() => setArea(f.area)}
+                onClick={() => setArea(area === f.area ? null : f.area)}
+                aria-pressed={area === f.area}
+              >
+                <strong>{f.title}</strong>
+                <span>{f.text}</span>
+              </button>
+            </li>
           ))}
-        </div>
-
-        <div className="ep-panel on-dark" id="ep-panel" role="tabpanel" aria-labelledby={`ep-${i}`} ref={panelRef}>
-          <Architecture endpoint={ep} booted={booted} />
-          <div className="ep-detail" key={ep.path}>
-            <h4>{ep.title}</h4>
-            <p>{ep.detail}</p>
-            <div className="ep-response">
-              <div className="ep-response-head mono">
-                <span className="ok">{ep.status || 200}</span>
-                <span>Example response</span>
-              </div>
-              <pre className="mono">
-                <Json value={ep.response} />
-              </pre>
-            </div>
-          </div>
+        </ul>
+        <div className="feature-foot">
+          <a className="btn btn-primary magnetic" href={featured.live} target="_blank" rel="noopener noreferrer">
+            Open the live app
+          </a>
+          <span className="feature-stack">
+            {['node', 'express', 'prisma', 'postgres', 'firebase', 'react'].map((id) => (
+              <Logo key={id} id={id} size={20} title={id} />
+            ))}
+          </span>
         </div>
       </div>
-
-      <ul className="feature-tech" aria-label="Built with">
-        {featured.tech
-          .filter((t) => !['javascript', 'sql', 'git', 'postman', 'rest'].includes(t))
-          .map((t) => (
-            <li key={t}>{allTechLabels[t]}</li>
-          ))}
-      </ul>
+      <div className="feature-visual">
+        <Mockup area={area} />
+      </div>
     </article>
   );
 }
@@ -125,14 +139,12 @@ export default function Work() {
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="work-title">Work</h2>
-          <p>Backend systems I’ve built and shipped, plus sites made for clients.</p>
+          <h2 id="work-title">Featured work</h2>
+          <p>Things I’ve built and shipped, from a full product backend to sites for clients.</p>
         </Reveal>
-
         <Reveal>
           <Featured />
         </Reveal>
-
         <WorksIndex />
       </div>
     </section>
